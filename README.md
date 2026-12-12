@@ -1,119 +1,219 @@
+# Hate Speech Detection on Twitter Platform
 
-<h1><b> Hate Speech Detection on Twitter platform</b></h1><br>
+An NLP-based Machine Learning and Deep Learning project that detects hate speech and non-hate speech in Twitter text using multiple classification algorithms, with a Convolutional Neural Network (CNN) as the finalized Deep Learning model.
 
-<h3>Problem Statement</h3>
-In today's digital age, hate speech on online platforms is a growing concern that impacts individuals and communities globally. Social media platform like Twitter host billions of users who generate a vast amount of content daily. The business problem we are addressing is the need for an efficient, scalable, and accurate system to automatically detect and mitigate hate speech in user-generated content on Twitter platform
-<br>
-<h3>Solution Description</h3> 
-To address the problem of hate speech on Twitter platform, we propose developing a machine learning model that can automatically detect and categorize user-generated content into hate speech/offensive language and neutral content. The solution involves the following steps: 
+## Project Overview
 
-#Data Collection: Gather a diverse and comprehensive dataset of user-generated content from Twitter platforms.<br>
+Social media platforms generate enormous amounts of user-generated content every day. Although these platforms encourage communication, they can also contain hate speech and offensive language that negatively impact individuals and communities.
 
-#Data Labeling: Ensure accurate labeling of content into the categories of hate speech/offensive language, or neutral.<br>
+This project aims to build an automated text classification system that identifies hate speech and distinguishes it from non-hate speech in Twitter posts.
 
-#Model Training: Use the labeled dataset to train a robust machine learning model.<br>
+The project explores multiple Machine Learning and Deep Learning techniques and uses a CNN model for the final classification system.
 
-#Evaluation: Test and validate the model to ensure high accuracy and reliability in detecting hate speech.
+## Problem Statement
 
-#Deployment: Integrate the model into online platforms to assist in real-time content moderation.<br>
+Manually monitoring large volumes of social media content is time-consuming and difficult to scale.
+
+The objective is to develop an automated and efficient system that can classify Twitter text into two categories:
+
+- **Hate Speech / Offensive Language (Class 0)**
+- **Non-Hate Speech (Class 1)**
+
+## Solution
+
+The project follows an end-to-end Natural Language Processing (NLP) pipeline:
+
+1. Dataset collection and labeling
+2. Text preprocessing and cleaning
+3. Tokenization and feature extraction
+4. Machine Learning and Deep Learning model development
+5. Model evaluation and comparison
+6. Final CNN model selection
+7. Interactive prediction using Streamlit
+
+## Dataset
+
+The project uses the Davidson Hate Speech and Offensive Language dataset, containing approximately 24,000 labeled tweets.
+
+**Dataset Categories:**
+
+| Category | Records |
+|---|---:|
+| Hate Speech / Offensive Language | 20,609 |
+| Non-Hate Speech | 4,159 |
+| **Total** | **24,768** |
+
+**Original Dataset:** [Google Drive Dataset](https://drive.google.com/drive/folders/1sCNO7onQ-kzQJUYitV-PtZzQtGrnD7jh?usp=sharing)
+
+## Data Preprocessing
+
+Text preprocessing was performed to improve data quality and prepare tweets for model training.
+
+The following techniques were applied:
+
+- **Label Recategorization:** Hate speech and offensive language were mapped to Class 0, while non-hate speech was mapped to Class 1.
+- **Missing Value Handling:** Missing text values were replaced with empty strings.
+- **Duplicate Removal:** Duplicate records were removed.
+- **Abbreviation Handling:** Common abbreviations and slang were expanded.
+- **HTML Entity Decoding:** HTML entities were converted into readable text.
+- **Contraction Expansion:** Shortened words were converted into their full forms.
+- **Text Normalization:** Text was cleaned and normalized for consistent processing.
+
+## Tokenization and Feature Extraction
+
+### Word Tokenization
+
+Tweets were divided into individual words to prepare text for further processing.
+
+### TF-IDF Vectorization
+
+Term Frequency–Inverse Document Frequency (TF-IDF) was used to convert text into numerical feature vectors.
+
+TF-IDF helps identify words that are important within a document while reducing the importance of commonly occurring words across the dataset.
+
+## Models Implemented
+
+Multiple classification algorithms were explored.
+
+### Machine Learning Models
+
+1. Random Forest Classifier
+2. Naive Bayes Classifier
+3. Logistic Regression
+
+### Deep Learning Models
+
+1. Artificial Neural Network (ANN)
+2. Convolutional Neural Network (CNN)
+
+## Final Model: Convolutional Neural Network (CNN)
+
+The CNN model was selected as the final Deep Learning approach for hate speech classification.
+
+CNNs can learn useful patterns and local relationships in text representations, making them suitable for text classification tasks.
+
+### Why CNN?
+
+- Learns meaningful patterns from text data.
+- Captures local relationships between words.
+- Supports efficient text classification.
+- Can be trained and adapted for different NLP tasks.
+
+## Model Evaluation
+
+The F1-score was used as an important evaluation metric because it balances Precision and Recall.
+
+### CNN Classification Results
+
+| Class | Category | F1-Score |
+|---|---|---:|
+| Class 0 | Hate Speech / Offensive Language | 0.96 |
+| Class 1 | Non-Hate Speech | 0.80 |
+
+These results indicate that the CNN model performs well in identifying hate speech while also classifying non-hate speech.
+
+## Streamlit Application
+
+An interactive Streamlit application was developed to allow users to enter text and receive a prediction.
+
+**Application Features:**
+
+- Enter a tweet or text message.
+- Detect hate speech or non-hate speech.
+- Display the predicted category.
+- Show prediction confidence.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- TensorFlow / Keras
+- Natural Language Processing (NLP)
+- TF-IDF
+- Matplotlib
+- Seaborn
+- Streamlit
+- Git and GitHub
+- Git LFS
+
+## Project Structure
+
+```text
+Hate-Speech-Detection/
+│
+├── Data Modeling/
+├── Data_preprocessing/
+├── Encoding/
+│
+├── app.py
+├── Demo_Notebook.ipynb
+├── Final_Notebook_using_ML_Model.ipynb
+├── Final_Notebook_using_DL_Model.ipynb
+│
+├── cleaned_dataset_updated.csv
+├── labeled_dataset.csv
+│
+├── hate_speech_cnn_model.keras
+├── random_forest_model.pkl
+├── tfidf_vectorizer.pkl
+├── label_encoder.pkl
+│
+├── .gitattributes
+├── .gitignore
+├── LICENSE.md
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/nikitajadhav-01/Hate-Speech-Detection.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Hate-Speech-Detection
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Streamlit Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## Future Improvements
+
+- Expand the dataset with more diverse and recent social media content.
+- Improve classification performance on different types of offensive language.
+- Explore transformer-based NLP models such as BERT.
+- Deploy the application as a publicly accessible web service.
+- Improve real-time content moderation capabilities.
+
+## Disclaimer
+
+This project is developed for educational and research purposes. Automated hate speech detection may produce incorrect predictions and should not be used as the sole basis for content moderation decisions.
+
+## Author
+
+**Nikita Jadhav**
+
+GitHub: [nikitajadhav-01](https://github.com/nikitajadhav-01)
+
+---
+
+**If you find this project useful, consider giving the repository a star!**
 
 
-<h3>Dataset</h3>
-Selected Davidson dataset has over 24,000 entries, covering a wide range of hate speech scenarios and user-generated content from Tweeter platform. Each tweet is labeled as hate speech, offensive language, or neutral content.
-
-<h4>Dataset Size:</h4>
-
-  #Hate speech -20609
-
-  #Non Hate speech- 4159
-  
-<h4>Origianl Dataset link : </h4>
-https://drive.google.com/drive/folders/1sCNO7onQ-kzQJUYitV-PtZzQtGrnD7jh?usp=sharing<br>
-
-
-<h3>Data Preprocessing</h3>
-
-Data preprocessing is a process of preparing the raw data and making it suitable for a machine learning model. It is the first and crucial step while creating a machine learning model. 
- 
-  #Recategorization: Labeled Hate speech and offensive language as 0, non-hate speech as 1
-
-  #Handling missing values: Replaced with empty strings
-
-  #Handling duplicates: Removed duplicates
-  
-  #Handling abbreviations: Replaced with full forms
-  
-  #HTML entity decoding: Decoded HTML entities
-  
-  #Contraction expansion: Expanded contractions
-  
-  #Normalization: Applied normalization to the data
-
-<h4>Preprocessed Dataset link : </h4>
-https://drive.google.com/drive/folders/1sCNO7onQ-kzQJUYitV-PtZzQtGrnD7jh?usp=sharing<br>
-
-
-<h3>Tokenization and Embedding</h3>
-
-Tokenization : Word Tokenization
-
-  Word tokenization divides the text into individual words. In this tokenization technique, words are treated as the basic units of meaning.
-  
-Embedding technique : TF – IDF Encoding 
-
-TF-IDF is a numerical statistic that reflects the importance of a word in a document. The TF-IDF algorithm takes into account two main factors: the frequency of a word in a document (TF) and the frequency of the word across all documents in the corpus (IDF).<br>
-
-
-
-<h3>Modeling</h3>
-
-Implemented various Machine Learning models and Deep Learning models including:
-
-<h4>Machine Learning Model:</h4>
-
-1. Random Forest Model
-2.  Naive Bayes Model
-3.  Logistic Regression Model
-
-<h4>Deep Learning Models:</h4>
-
-1.   Artificial Neural Network (ANN)
-2.   Convolutional Neural Networks (CNN)<br>
-
-
-<h4>Finalized Deep Learning Model : Convolutional Neural Networks (CNN)</h4>
-
-The architecture of CNNs is inspired by the visual processing in the human brain, and they are well-suited for capturing hierarchical patterns and spatial dependencies.
-#Reasons for choosing Convolutional Neural Networks Model:
- 
-1. CNNs are relatively robust to noise and variations in the input data.
-2. CNNs can be adapted to a variety of different tasks by simply changing the architecture of the network.
-3. CNNs can be very efficient, especially when implemented on specialized hardware such as GPUs.	Confusion Matrix of CNN Model 
-
-
-
-
-<h3>Evaluation Matrix</h3>
-
-<h4>Key Matrix for Evaluation: F1 Score</h4>
-
-The F1 score is the harmonic mean of precision and recall, providing a single metric to assess the balance between the two.<br>
-
-F1 Scores Achieved Using Convolutional Neural Networks (CNN):
-
-
-Class 0 (Hate Speech): 0.96
-
-Class 1(Non Hate Speech): 0.80
-
-
-
-
-
-
-
-
-
-
-
-<h4>The individual implementations of the models can be found in separate branches of the repository. Each team member experimented with different approaches and models, and we decided to use the best methods from these individual efforts.</h4>
